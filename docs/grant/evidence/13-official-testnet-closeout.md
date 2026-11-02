@@ -60,3 +60,24 @@ external infrastructure, which is exactly what milestone M1 in
 Local disk at the time of the attempt: 1.7 GB free of 39 GB, which is also below
 the ~30 GB a full testnet chain needs, so even a reachable seed would not make
 this host viable without added storage.
+
+## Addendum 13:41 UTC, a version signal in the same run
+
+The daemon's own startup output carries a second, independent warning:
+
+    2026-11-02 13:32:59.138  W  src/cryptonote_core/blockchain.cpp:4270
+    A block was seen on the network with a version higher than the last known
+    one. This may be an old version of the daemon, and a software update may be
+    required to sync further. Try running: update check
+
+Context, so this is not over-read: the log contains zero lines matching
+"connected", "handshake" or "peer" (`grep -icE "connected|handshake|peer"` = 0),
+the data directory is 136 KB, and `get_info` reported height 1. So the warning is
+emitted during chain initialisation from compiled-in data, not from a peer
+handshake. It still matters: v7.0.4 is told, by its own code, that the network it
+is configured for has moved past it.
+
+Practical consequence for the grant: even if the testnet seeds came back, this
+release may not sync the current testnet chain without a version bump. Testnet
+compatibility is therefore part of milestone M1 (bring up a synced node and a
+funded wallet), not an assumption that the current binary will just work.
