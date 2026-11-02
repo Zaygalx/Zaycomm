@@ -66,6 +66,17 @@ describe('DaemonRpc against recorded v7.0.4 payloads', () => {
     expect(estimate % 10n).toBe(0n);
   });
 
+  it('normalises the rate a funded chain reports without dividing it away', async () => {
+    // A live funded testnet chain answers 40000000, which is already 0.04 BDX
+    // per byte. Dividing by 1e9 turned that into 0.04 atomic per byte and made
+    // the submit-side fee floor round to zero, disabling the check entirely.
+    const quote = await daemonAnswering({ ...FEE_ESTIMATE, fee_per_byte: 40000000 }).feeQuote();
+    expect(quote.perByte).toBe(40_000_000n);
+    const estimate = await daemonAnswering({ ...FEE_ESTIMATE, fee_per_byte: 40000000 }).feeEstimate(10, 1865);
+    expect(estimate).toBe(74_600_000_000n);
+    expect(estimate > 0n).toBe(true);
+  });
+
   it('accepts fee_per_byte delivered as a string', async () => {
     const quote = await daemonAnswering({ ...FEE_ESTIMATE, fee_per_byte: '56000000000000000' }).feeQuote();
     expect(quote.perByte).toBe(56_000_000n);

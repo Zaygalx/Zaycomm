@@ -28,12 +28,26 @@ export function atomic(value: number | string, field: string): Atomic {
 }
 
 /**
- * Scale of beldex v7.0.4's fee_per_byte field, measured against two real
- * observations: 56000000000000000 from the daemon on an empty testnet chain, and
- * 5.2e7 atomic per byte charged by the funded chain's wallet for a 1865 byte
- * transaction. Dividing the reported value by 1e9 reconciles both.
+ * A ceiling for a plausible per-byte rate: one whole BDX per byte is already far
+ * beyond anything a wallet will charge, so a reported rate above it cannot be a
+ * literal atomic amount.
  */
-const FEE_PER_BYTE_SCALE = 1_000_000_000n;
+const MAX_PLAUSIBLE_PER_BYTE = 1_000_000_000n;
+
+/**
+ * beldex v7.0.4 reports fee_per_byte in two magnitudes. On a funded testnet chain
+ * it answers 40000000, which is 0.04 BDX per byte and is exactly what the wallet
+ * charged for a 2433 byte transaction (97.32 BDX). On a fresh chain it answered
+ * 56000000000000000, the same 0.04-0.06 BDX per byte scaled by 1e9. Rather than
+ * pin one scale and misread the other by nine orders of magnitude, the value is
+ * brought under a ceiling that no real fee rate can cross. Both observations
+ * then agree, and a fee floor derived from them stays non-zero.
+ */
+function normaliseRate(reported: Atomic): Atomic {
+  let rate = reported;
+  while (rate > MAX_PLAUSIBLE_PER_BYTE) rate /= 1_000_000_000n;
+  return rate;
+}
 
 /**
  * fee_per_byte arrives above Number.MAX_SAFE_INTEGER, so atomic() would refuse
@@ -117,6 +131,15 @@ export class WalletRpc {
     destinations: Destination[],
     options: { accountIndex?: number; doNotRelay?: boolean; priority?: number; getTxKey?: boolean } = {},
   ): Promise<TransferResult> {
+    const payload: Record<string, unknown> = {
+      destinations: destinations.map((d) => ({ address: d.address, amount: Number(d.amount) })),
+      account_index: options.accountIndex ?? 0,
+      do_not_relay: options.doNotRelay ?? true,
+      get_tx_key: options.getTxKey ?? false,
+    };
+    // The daemon rejects priority 0 as "Invalid priority" in v7.0.4, so an
+    // unspecified priority is left out rather than sent as zero.
+    if (options.priority !== undefined) payload.priority = options.priority;
     const result = await this.rpc.call<{
       tx_hash?: string;
       tx_key?: string;
@@ -124,13 +147,7 @@ export class WalletRpc {
       fee: number;
       unsigned_txset?: string;
       tx_blob?: string;
-    }>('transfer', {
-      destinations: destinations.map((d) => ({ address: d.address, amount: Number(d.amount) })),
-      account_index: options.accountIndex ?? 0,
-      do_not_relay: options.doNotRelay ?? true,
-      get_tx_key: options.getTxKey ?? false,
-      priority: options.priority ?? 0,
-    });
+    }>('transfer', payload);
     return {
       txHash: result.tx_hash ?? '',
       txKey: result.tx_key,
@@ -273,12 +290,8 @@ export class DaemonRpc {
   }
 
   /**
-   * beldex v7.0.4's get_fee_estimate reports fee_per_byte scaled by 1e9. The
-   * daemon answered 56000000000000000 on an empty testnet chain; divided by 1e9
-   * that is 5.6e7 atomic per byte, which is the same order as the 5.2e7 atomic
-   * per byte the funded chain's wallet charged for a 1865 byte transaction
-   * (97.32 BDX in fees). The scale is measured from two observations, not
-   * assumed, and it is applied only to a per-byte rate the daemon reports.
+   * The daemon's per-byte rate, normalised by magnitude (see normaliseRate) so
+   * that both magnitudes v7.0.4 is known to answer are read as the same rate.
    */
   async feeQuote(graceBlocks = 10): Promise<{ perByte: Atomic; quantizationMask: number }> {
     const result = await this.rpc.call<{
@@ -289,7 +302,7 @@ export class DaemonRpc {
     }>('get_fee_estimate', { grace_blocks: graceBlocks });
     const raw = result.fee_per_byte ?? result.fee ?? result.estimated_base_fee ?? 0;
     return {
-      perByte: feePerByte(raw) / FEE_PER_BYTE_SCALE,
+      perByte: normaliseRate(feePerByte(raw)),
       quantizationMask: result.quantization_mask ?? 1,
     };
   }
