@@ -37,10 +37,20 @@ export interface MobileTransport {
 export interface AndroidBleBridge {
   startScan(): void;
   stopScan(): void;
-  connect(address: string): Promise<void>;
+  /**
+   * Resolves once GATT discovery, MTU negotiation and CCCD subscription have
+   * completed. `mtu` is the ATT MTU granted by the peer; frames must be at most
+   * `mtu - 3` bytes (ATT write header).
+   */
+  connect(address: string): Promise<{ mtu?: number } | void>;
   disconnect(address: string): Promise<void>;
   write(address: string, frame: Uint8Array): Promise<void>;
+  /** Peripheral side: push a frame to a subscribed central. */
+  notify(address: string, frame: Uint8Array): Promise<void>;
+  requestMtu(address: string, mtu: number): Promise<{ mtu: number }>;
   onAdvertisement(callback: (peer: MobilePeer) => void): void;
   onFrame(callback: (address: string, frame: Uint8Array) => void): void;
+  onFrameError(callback: (address: string, code: string, detail: string) => void): void;
   onConnectionChanged(callback: (address: string, connected: boolean) => void): void;
+  onMtuChanged(callback: (address: string, mtu: number) => void): void;
 }
