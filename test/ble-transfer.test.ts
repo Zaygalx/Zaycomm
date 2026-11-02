@@ -22,6 +22,8 @@ class Link {
   readonly a: Endpoint;
   readonly b: Endpoint;
   drop = { aToB: 0, bToA: 0 };
+  /** Deliver inside send() instead of out of band, as a fast link can. */
+  inline = false;
 
   constructor(mtu = 244) {
     this.a = new Endpoint(this, 'b', mtu);
@@ -37,6 +39,10 @@ class Link {
       return;
     }
     const target = toB ? this.b : this.a;
+    if (this.inline) {
+      target.deliverFromPeer(peerId, frame);
+      return;
+    }
     // Deliver out of band so ACKs cannot race the sender's waiter.
     queueMicrotask(() => target.deliverFromPeer(peerId, frame));
   }
@@ -156,6 +162,20 @@ describe('ReliableTransfer', () => {
     expect(inbox[0]).toEqual(message);
     // The first copy of chunk 0 was lost, so it was sent twice.
     expect(link.a.sent.length).toBeGreaterThan(5);
+  });
+
+  it('keeps an ACK that arrives before the sender starts waiting', async () => {
+    // A link fast enough to answer inside send() used to lose its ACK: the
+    // frame went out, the ACK came back, and only then did the sender start
+    // waiting, so every chunk timed out and was retransmitted.
+    const { link, a, inbox } = pair(FAST);
+    link.inline = true;
+    const message = pattern(300);
+    await a.send('b', message);
+    await vi.waitFor(() => expect(inbox).toHaveLength(1));
+    expect(inbox[0]).toEqual(message);
+    // One data frame per chunk, no retransmissions.
+    expect(link.a.sent).toHaveLength(5);
   });
 
   it('gives up with a typed error when a chunk is never acknowledged', async () => {

@@ -3,6 +3,7 @@
 // with a network view of the chain, and it asks that wallet not to relay.
 
 import type { DaemonRpc, Destination, WalletRpc } from './clients';
+import type { SignedPackage } from './package';
 
 export interface UnsignedTransfer {
   /** Unsigned transaction set, hex, still local to the laptop. */
@@ -62,6 +63,56 @@ export async function buildUnsignedTransfer(
     amount: described.amount,
     fee: described.fee,
     destinations: described.destinations,
+    builtAtHeight: chain.height,
+    createdAt: (options.now ?? Date.now)(),
+  };
+}
+
+/**
+ * Single-wallet mode: beldex v7.0.4 with the spend key present signs inside
+ * `transfer`, so `do_not_relay` returns a signed blob and an empty
+ * `unsigned_txset` (verified: evidence/tx1.json). There is nothing left for a
+ * second device to sign, so the blob is what gets packaged. Use this when the
+ * build wallet is the signing wallet; use buildUnsignedTransfer only with a
+ * view-key wallet that genuinely cannot sign.
+ *
+ * Fee and amount come from the wallet's own transfer response, which is the
+ * only authority available in this mode.
+ */
+export async function buildSignedTransfer(
+  wallet: WalletRpc,
+  daemon: DaemonRpc,
+  destinations: Destination[],
+  options: { accountIndex?: number; priority?: number; now?: () => number } = {},
+): Promise<SignedPackage> {
+  if (destinations.length === 0) throw new BuildError('no_destinations', 'at least one destination is required');
+
+  const chain = await daemon.info();
+  if (!chain.synced) {
+    throw new BuildError('chain_unsynced', `daemon is not synced (height ${chain.height}, target ${chain.targetHeight})`);
+  }
+
+  const transfer = await wallet.transfer(destinations, {
+    accountIndex: options.accountIndex,
+    doNotRelay: true,
+    priority: options.priority,
+  });
+  if (!transfer.txBlob) {
+    throw new BuildError(
+      'no_signed_blob',
+      'wallet returned no signed blob; a wallet without the spend key must use buildUnsignedTransfer',
+    );
+  }
+  if (transfer.txHash === '') {
+    throw new BuildError('no_hash', 'wallet returned a blob without a transaction hash');
+  }
+
+  return {
+    rawTxHex: transfer.txBlob,
+    txHashes: [transfer.txHash],
+    amount: transfer.amount,
+    fee: transfer.fee,
+    destinations,
     builtAtHeight: chain.height,
     createdAt: (options.now ?? Date.now)(),
   };

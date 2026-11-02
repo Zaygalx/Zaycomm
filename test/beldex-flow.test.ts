@@ -2,7 +2,7 @@
 // The component seams: construction, offline signing, envelope, monitoring.
 
 import { describe, it, expect } from 'vitest';
-import { buildUnsignedTransfer, BuildError } from '../src/beldex/build';
+import { buildUnsignedTransfer, buildSignedTransfer, BuildError } from '../src/beldex/build';
 import { signOffline, signAndSeal, SignError, assertLocalWallet } from '../src/beldex/sign';
 import { openPackage } from '../src/beldex/package';
 import { checkConfirmations, waitForConfirmations, MonitorTimeout } from '../src/beldex/monitor';
@@ -214,5 +214,37 @@ describe('wallet RPC error mapping', () => {
       },
     } as never);
     await expect(wallet.transferByTxid('e'.repeat(64))).rejects.toBeInstanceOf(RpcError);
+  });
+});
+
+describe('buildSignedTransfer', () => {
+  // v7.0.4 with the spend key present returns a signed blob and an empty
+  // unsigned set, so single wallet mode packages the blob itself.
+  const signed = {
+    txHash: 'b'.repeat(64),
+    txBlob: 'cc'.repeat(120),
+    amount: 2_000_000n,
+    fee: 300_000n,
+  };
+
+  it('packages the blob the wallet signed in the same call', async () => {
+    const pkg = await buildSignedTransfer(fakeWallet({ transfer: signed }), fakeDaemon({ height: 77 }), destinations, {
+      now: () => 7,
+    });
+    expect(pkg.rawTxHex).toBe(signed.txBlob);
+    expect(pkg.txHashes).toEqual([signed.txHash]);
+    expect(pkg.amount).toBe(2_000_000n);
+    expect(pkg.fee).toBe(300_000n);
+    expect(pkg.builtAtHeight).toBe(77);
+    expect(pkg.createdAt).toBe(7);
+  });
+
+  it('refuses a wallet that cannot sign, pointing at the unsigned path', async () => {
+    const wallet = fakeWallet({
+      transfer: { txHash: '', txBlob: '', amount: 2_000_000n, fee: 300_000n },
+    });
+    await expect(buildSignedTransfer(wallet, fakeDaemon(), destinations)).rejects.toMatchObject({
+      reason: 'no_signed_blob',
+    });
   });
 });

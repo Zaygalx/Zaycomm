@@ -112,6 +112,8 @@ export class ReliableTransfer {
   private readonly options: TransferOptions;
   private readonly pending = new Map<string, PendingMessage>();
   private readonly acks = new Map<string, PendingAck>();
+  /** ACKs that arrived before the sender began waiting for them. */
+  private readonly earlyAcks = new Set<string>();
   private readonly completed = new Map<string, Set<number>>();
   private readonly nextMessageId = new Map<string, number>();
 
@@ -155,6 +157,13 @@ export class ReliableTransfer {
           // A transport refusal (frame too large, link down) is final: retrying
           // the same frame cannot succeed.
           throw new TransferError('TRANSFER_SEND', (error as Error).message);
+        }
+        // A fast link can ACK before send() resolves. That ACK is recorded in
+        // earlyAcks, and waiting here would miss it and retransmit a chunk the
+        // peer already has.
+        if (this.earlyAcks.delete(key)) {
+          lastError = null;
+          break;
         }
         try {
           await this.waitForAck(key, this.options.ackTimeoutMs);
@@ -208,11 +217,14 @@ export class ReliableTransfer {
     const count = view.getUint16(6, false);
 
     if (type === TRANSFER_ACK) {
-      const pending = this.acks.get(`${peerId}:${messageId}:${index}`);
+      const key = `${peerId}:${messageId}:${index}`;
+      const pending = this.acks.get(key);
       if (pending) {
         clearTimeout(pending.timer);
-        this.acks.delete(`${peerId}:${messageId}:${index}`);
+        this.acks.delete(key);
         pending.resolve();
+      } else if (this.earlyAcks.size < 256) {
+        this.earlyAcks.add(key);
       }
       return null;
     }
