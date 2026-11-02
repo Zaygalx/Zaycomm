@@ -23,7 +23,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { Camera, CameraType } from 'react-native-camera-kit';
+import CameraKit, { Camera, CameraType } from 'react-native-camera-kit';
 import type { PeerAuthStage } from './peerAuth';
 
 export interface ScanQrResult {
@@ -101,7 +101,7 @@ export default function ScanQrScreen({ c, stage, result, onCaptured, onClose, on
         setBlocked(result === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN);
         return;
       }
-      setHasPermission(await Camera.requestDeviceCameraAuthorization());
+      setHasPermission(await CameraKit.requestDeviceCameraAuthorization());
       setBlocked(false);
     } catch {
       setHasPermission(false);
