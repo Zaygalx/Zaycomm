@@ -1,0 +1,7 @@
+== tsc beldex ==
+beldex_exit=0
+== tsc mobile ==
+mobile_exit=0
+== configs present ==
+mobile/tsconfig.json
+tsconfig.beldex.json

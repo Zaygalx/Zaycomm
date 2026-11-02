@@ -26,6 +26,16 @@ named beside it, not a mock-up: the text in the image is the text on disk.
 | `evidence/09-fee-economics.md` | measured constants and the table |
 | `evidence/devnet-fail.log`, `regtest-fail.log` | private-chain modes refused by v7.0.4 |
 
+## Closeout additions (2026-11-02 13:45 UTC)
+
+Not stills, but filmable evidence the editor may use as inserts:
+
+| File | What it shows |
+|---|---|
+| `../evidence/12-tests-closeout.log` | 334 tests passing, third clean run, 13:32:04 |
+| `../evidence/13-official-testnet-closeout.md` | why no testnet settlement: the released seeds refuse TCP |
+| `../evidence/15-appv2-bundle.log` | Android release bundle, exit 0, 3.2 MB |
+
 ## Purged
 
 `evidence/07-zcom-session.log` was an accidental capture of an unrelated

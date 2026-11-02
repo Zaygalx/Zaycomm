@@ -39,6 +39,20 @@ the video becomes false and the grant is at risk.
     npx tsx scripts/beldex-demo.ts --daemon http://127.0.0.1:28081/json_rpc
     cat /root/beldex-proposal/evidence/09-fee-economics.md
 
+### Closeout material added 2026-11-02 13:45 UTC
+
+Three new artifacts are safe to film and are on disk:
+
+- `evidence/12-tests-closeout.log` - the third clean suite run, 334 tests at
+  13:32:04. If you film a terminal, film this one.
+- `evidence/13-official-testnet-closeout.md` - why no official-testnet
+  transaction exists: the released binary's own testnet seeds refuse TCP. This
+  is the honest answer to "why not on the real testnet", and it is stronger
+  evidence than a shrug.
+- `evidence/15-appv2-bundle.log` - the Android app bundles, exit 0, 3.2 MB. Say
+  "the app builds"; do not say "the app runs on a phone", because that was never
+  done here.
+
 Film the console output of the run directly. `evidence/07-zcom-session.log` was
 an unrelated terminal capture and has been deleted (it contained a command that
 read the wallet password file). Do not recreate or reference it.

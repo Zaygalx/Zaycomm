@@ -43,9 +43,12 @@ outstanding work, not a claim.
 | `evidence/04-pipeline-run.json` + `.log` | stages 1-7 with hashes, sizes, timings, refusal |
 | `evidence/tx1.json`, `tx_blob.hex`, `tx-sizes.txt` | the signed transaction itself |
 | `evidence/05-e2e-attempt.log` | the fee escalation quote, verbatim |
-| `evidence/06-tests-verify.log`, `vitest.log` | 53 files / 334 tests passed |
+| `evidence/06-tests-verify.log`, `11-tests-final.log`, `12-tests-closeout.log` | 53 files / 334 tests passed, three independent runs |
 | `evidence/08-fee-probe.log` | probe output at height 8,592-8,845 |
 | `evidence/09-fee-economics.md` | the divergence table computed from the above |
+| `evidence/13-official-testnet-closeout.md` | the binary's own testnet seeds refuse TCP; daemon stays at 0 peers |
+| `evidence/14-typechecks-closeout.log` | both tsconfigs clean (beldex, mobile) |
+| `evidence/15-appv2-bundle.log` | AppV2 Android release bundle, exit 0, 3.2 MB |
 | `evidence/devnet-fail.log`, `regtest-fail.log` | private chain modes that v7.0.4 refuses |
 
 ## 4. Blockers
@@ -78,16 +81,20 @@ Attempts and results:
 |---|---|
 | start v7.0.4 daemon with `--testnet`, no `--offline` | 0 peers after 25 s, height 1 |
 | `seed1.rpcnode.stream:19090` TCP | reachable (mainnet seed) |
+| `test1/test2.rpcnode.stream:29090`, the testnet seeds embedded in v7.0.4 | TCP connection refused on both |
+| daemon restarted with `--seed-node test1:29090 --seed-node test2:29090` | 0 peers, height 1 after 150 s |
 | `testnet.beldex.dev` DNS | IPv6 only (`2606:4700:...`), behind Cloudflare |
 | `POST https://testnet.beldex.dev/json_rpc` | 503, then 404 with a browser user agent |
 | public testnet daemon RPC | none found; `testnet.support.beldex.io` does not resolve |
 | faucet claim | Cloudflare Turnstile plus "Connect Wallet"; posts to `/transfer` |
-| disk for a testnet chain | 2.2 GB free |
+| disk for a testnet chain | 2.5 GB free of 39 GB, against ~30 GB needed |
 | Android device for WalletConnect | none on this host |
 
 So the honest blocker is: no synced official-testnet daemon, no public testnet
 RPC, and a faucet that requires a browser session with a wallet that this host
-does not have.
+does not have. The seeds the released binary trusts answer nothing on their own
+testnet port (29090), which is why no amount of retrying from here produces
+peers. See `evidence/13-official-testnet-closeout.md`.
 
 **The exact requirement to finish stage 7-8 is a single 205 tBDX faucet claim to
 an address we control, plus a daemon at the testnet tip.** A 2.2 GB disk cannot

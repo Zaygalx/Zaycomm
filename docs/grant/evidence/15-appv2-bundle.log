@@ -1,0 +1,55 @@
+# AppV2 bundle verification, closeout
+
+Date: 2026-11-02, 13:35-13:41 UTC. Host: this VPS, Node from the Hermes toolchain.
+
+AppV2 is a bare **React Native 0.86.2** application (`/root/zaycomm-dev/mobile`),
+not an Expo project: `mobile/package.json` has no `expo` dependency. An earlier
+attempt in this session used `npx expo export`, which failed because the project
+does not use Expo; that attempt was the wrong tool, not a defect.
+
+## Command
+
+    cd /root/zaycomm-dev/mobile
+    npx react-native bundle --entry-file index.js --platform android --dev false \
+      --bundle-output /root/.hermes/cache/scratch/appv2.android.bundle \
+      --assets-dest /root/.hermes/cache/scratch/appv2-assets
+
+## Result
+
+    Welcome to Metro v0.84.6
+    LOG:Writing bundle output to: .../appv2.android.bundle
+    LOG:Done writing bundle output
+    bundle_exit=0
+    -rw-r--r-- 1 root root 3.2M Nov  2 13:40 appv2.android.bundle
+
+A release Android bundle of 3.2 MB was produced with exit 0. The JS module
+graph resolves and compiles end to end.
+
+## What is inside the bundle
+
+    Zaycomm diagnostic build st...      (app strings present)
+    ZaycommBle                           native module reference, present
+    startScan / startAdvertising / requestMtu    BLE bridge methods, present
+
+`mobile/android/app/src/main/AndroidManifest.xml` declares `BLUETOOTH_SCAN`,
+`BLUETOOTH_CONNECT` and `BLUETOOTH_ADVERTISE`, and
+`android/app/src/main/java/com/zaycomm/mobile/ZaycommBleModule.kt` is the native
+side of that bridge.
+
+## What this does and does not prove
+
+Proves: the app that Claude will show on camera is buildable, and its BLE bridge
+ships inside the bundle together with a native Kotlin implementation.
+
+Does not prove: that the app runs, or that Bluetooth works. No device is
+attached to this host and `adb` is not installed, so there is no install, no
+permission grant, no scan and no radio test. Do not present this log as evidence
+of physical BLE.
+
+## Beldex payment code is not in this bundle
+
+The Beldex modules under `/root/zaycomm-dev/src/beldex/` are Node-side. The
+mobile bundle carries the messaging UI, the frame channel and the BLE
+transport; a search of the bundle for `fee_per_byte`, `create_transactions_2`
+and `tx_not_possible` returns zero hits. The payment pipeline is exercised by
+the scripts and the test suite, not by the phone.

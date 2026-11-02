@@ -249,3 +249,41 @@ verdict 8 minutes in: `ERROR wallet.wallet2 ... 1. THROW EXCEPTION:
 error::tx_not_possible` (`/root/beldex-test/rpc5.log:6926`). That is the wallet
 saying no subset of its outputs covers 1 BDX plus the fee of carrying them, so
 stages 7-8 are blocked by the chain's fee-to-reward ratio, not by the client.
+
+
+## Closeout session, 2026-11-02 13:30-14:10 UTC
+
+Everything below was re-run or re-probed in this session; nothing is carried
+over on trust.
+
+### Tests and types
+
+- `npx vitest run` -> 53 files, 334 tests passed (`evidence/12-tests-closeout.log`,
+  started 13:32:04). Third independent clean run.
+- `npx tsc -p tsconfig.beldex.json --noEmit` -> exit 0.
+- `npx tsc -p mobile/tsconfig.json --noEmit` -> exit 0 (`evidence/14-typechecks-closeout.log`).
+- There is no root `tsconfig.json`. The repo has two configs only, the two above.
+  Any earlier note implying a third root typecheck was wrong.
+- Metro bundle of AppV2 (bare React Native 0.86.2, not Expo) for android is
+  recorded in `evidence/15-appv2-bundle.log`.
+
+### Official testnet: closed out, not retried blindly
+
+The v7.0.4 binary carries its testnet seeds as strings:
+`test1.rpcnode.stream:29090` and `test2.rpcnode.stream:29090`. Both hosts
+resolve and both refuse TCP on 29090. Started the daemon with both as
+`--seed-node` and it stayed at height 1 with 0 peers for 150 s. The nginx on
+those hosts answers 502/404 to `/json_rpc`. Details:
+`evidence/13-official-testnet-closeout.md`.
+
+### Wallet
+
+Restarted after the final probe wedged it; synced to 8,855 and holding
+6,915.000000000 BDX total (6,856 spendable, the remainder unlocking). The
+wallet's own settlement verdict is `error::tx_not_possible`, quoted in
+`evidence/09-fee-economics.md`.
+
+### Physical BLE
+
+No `adb` binary on this host and no attached device. Physical BLE remains
+undemonstrated; the loopback link is the only transport exercised.
