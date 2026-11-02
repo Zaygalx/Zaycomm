@@ -27,6 +27,29 @@ export function atomic(value: number | string, field: string): Atomic {
   return parsed;
 }
 
+/**
+ * Scale of beldex v7.0.4's fee_per_byte field, measured against two real
+ * observations: 56000000000000000 from the daemon on an empty testnet chain, and
+ * 5.2e7 atomic per byte charged by the funded chain's wallet for a 1865 byte
+ * transaction. Dividing the reported value by 1e9 reconciles both.
+ */
+const FEE_PER_BYTE_SCALE = 1_000_000_000n;
+
+/**
+ * fee_per_byte arrives above Number.MAX_SAFE_INTEGER, so atomic() would refuse
+ * it. A double that is already a whole number still converts exactly.
+ */
+function feePerByte(value: number | string): Atomic {
+  if (typeof value === 'string') {
+    if (!/^\d+$/.test(value)) throw new Error(`fee_per_byte is not an atomic amount: ${value}`);
+    return BigInt(value);
+  }
+  if (!Number.isFinite(value) || value < 0 || !Number.isInteger(value)) {
+    throw new Error(`fee_per_byte is not a whole atomic amount: ${value}`);
+  }
+  return BigInt(value);
+}
+
 export interface Destination {
   address: string;
   amount: Atomic;
@@ -225,26 +248,63 @@ export class DaemonRpc {
   }
 
   async info(): Promise<ChainInfo> {
+    // v7.0.4 answers get_info with mainnet/nettype, not a testnet boolean.
     const result = await this.rpc.call<{
       height: number;
-      target_height: number;
+      target_height?: number;
       synchronized?: boolean;
+      mainnet?: boolean;
       testnet?: boolean;
+      nettype?: string;
       status?: string;
     }>('get_info');
+    const testnet =
+      typeof result.testnet === 'boolean'
+        ? result.testnet
+        : result.nettype !== undefined
+          ? result.nettype === 'testnet'
+          : result.mainnet === false;
     return {
       height: result.height,
       targetHeight: result.target_height ?? result.height,
       synced: result.synchronized ?? result.status === 'OK',
-      testnet: result.testnet ?? false,
+      testnet,
     };
   }
 
-  async feeEstimate(graceBlocks = 10): Promise<Atomic> {
-    const result = await this.rpc.call<{ fee?: number; estimated_base_fee?: number }>('get_fee_estimate', {
-      grace_blocks: graceBlocks,
-    });
-    return atomic(result.fee ?? result.estimated_base_fee ?? 0, 'fee estimate');
+  /**
+   * beldex v7.0.4's get_fee_estimate reports fee_per_byte scaled by 1e9. The
+   * daemon answered 56000000000000000 on an empty testnet chain; divided by 1e9
+   * that is 5.6e7 atomic per byte, which is the same order as the 5.2e7 atomic
+   * per byte the funded chain's wallet charged for a 1865 byte transaction
+   * (97.32 BDX in fees). The scale is measured from two observations, not
+   * assumed, and it is applied only to a per-byte rate the daemon reports.
+   */
+  async feeQuote(graceBlocks = 10): Promise<{ perByte: Atomic; quantizationMask: number }> {
+    const result = await this.rpc.call<{
+      fee_per_byte?: number | string;
+      quantization_mask?: number;
+      fee?: number | string;
+      estimated_base_fee?: number | string;
+    }>('get_fee_estimate', { grace_blocks: graceBlocks });
+    const raw = result.fee_per_byte ?? result.fee ?? result.estimated_base_fee ?? 0;
+    return {
+      perByte: feePerByte(raw) / FEE_PER_BYTE_SCALE,
+      quantizationMask: result.quantization_mask ?? 1,
+    };
+  }
+
+  /**
+   * Total fee estimate for a transaction of `txBytes` bytes, rounded down to the
+   * daemon's quantization quantum. Without a byte count this returns the
+   * per-byte rate, because the daemon never quotes a total.
+   */
+  async feeEstimate(graceBlocks = 10, txBytes?: number): Promise<Atomic> {
+    const quote = await this.feeQuote(graceBlocks);
+    if (txBytes === undefined) return quote.perByte;
+    const quantum = BigInt(Math.max(1, Math.trunc(quote.quantizationMask)));
+    const total = quote.perByte * BigInt(Math.max(0, Math.trunc(txBytes)));
+    return (total / quantum) * quantum;
   }
 
   /**

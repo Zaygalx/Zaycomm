@@ -112,10 +112,23 @@ export async function submitPackage(
 
   // Fee assumption: the daemon's estimate is the only external opinion we have
   // before spending, so a fee far below it is treated as a bug, not a bargain.
-  const estimate = await daemon.feeEstimate();
-  const floor = (estimate * BigInt(10_000 - tolerance)) / 10_000n;
-  if (pkg.fee < floor) {
-    throw new SubmitError('fee_too_low', `fee ${pkg.fee} is below the daemon estimate floor ${floor} (estimate ${estimate})`);
+  // The daemon quotes a per-byte rate, so the estimate only means something
+  // once it is scaled to the bytes being relayed. A wallet-relayed package
+  // without raw hex has no byte count here; the wallet computed its own fee and
+  // that is checked against the approval instead.
+  if (pkg.fee <= 0n) {
+    throw new SubmitError('fee_too_low', 'package carries a zero fee');
+  }
+  const txBytes = pkg.rawTxHex === undefined ? undefined : Math.ceil(pkg.rawTxHex.length / 2);
+  if (txBytes !== undefined) {
+    const estimate = await daemon.feeEstimate(10, txBytes);
+    const floor = (estimate * BigInt(10_000 - tolerance)) / 10_000n;
+    if (pkg.fee < floor) {
+      throw new SubmitError(
+        'fee_too_low',
+        `fee ${pkg.fee} is below the daemon estimate floor ${floor} for ${txBytes} bytes (estimate ${estimate})`,
+      );
+    }
   }
 
   let lastError: unknown;
