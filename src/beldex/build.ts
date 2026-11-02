@@ -47,7 +47,8 @@ export async function buildUnsignedTransfer(
   const transfer = await wallet.transfer(destinations, {
     accountIndex: options.accountIndex,
     doNotRelay: true,
-    priority: options.priority,
+    // v7.0.4 accepts only priority 1; 0, 2, 3 and 4 are refused as "Invalid priority".
+    priority: options.priority ?? 1,
   });
   if (!transfer.unsignedTxSet) {
     throw new BuildError('not_unsigned', 'wallet returned no unsigned transaction set; check that it is not relaying');
@@ -95,7 +96,8 @@ export async function buildSignedTransfer(
   const transfer = await wallet.transfer(destinations, {
     accountIndex: options.accountIndex,
     doNotRelay: true,
-    priority: options.priority,
+    // v7.0.4 accepts only priority 1; 0, 2, 3 and 4 are refused as "Invalid priority".
+    priority: options.priority ?? 1,
   });
   if (!transfer.txBlob) {
     throw new BuildError(
