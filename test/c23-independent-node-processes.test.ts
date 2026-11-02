@@ -40,7 +40,12 @@ function spawnNode(identity: Identity, id: string, ackDestinationHint?: Uint8Arr
   let readyResolve!: (value: { host: string; port: number; publicKey: string }) => void;
   let readyReject!: (reason: unknown) => void;
   const ready = new Promise<{ host: string; port: number; publicKey: string }>((resolve, reject) => { readyResolve = resolve; readyReject = reject; });
-  const timeout = setTimeout(() => readyReject(new Error('NODE_PROCESS_READY_TIMEOUT')), 3000);
+  // Another test file's wallet build can saturate the CPU while this child
+  // boots, and a 3 s ceiling then fails the run on scheduling alone rather than
+  // on transport behaviour. The ceiling is a watchdog, not an assertion, so it
+  // is generous by default and can be tightened per environment.
+  const readyTimeoutMs = Number(process.env.NODE_READY_TIMEOUT_MS ?? 30000);
+  const timeout = setTimeout(() => readyReject(new Error('NODE_PROCESS_READY_TIMEOUT')), readyTimeoutMs);
 
   child.stdout.on('data', (chunk: Buffer) => {
     buffer += chunk.toString();
