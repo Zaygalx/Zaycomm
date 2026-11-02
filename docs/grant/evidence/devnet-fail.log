@@ -1,0 +1,45 @@
+2026-11-02 09:44:09.966	I [1;36mBeldex 'Obscura' (v7.0.4-4cd63fd51)[0m
+2026-11-02 09:44:09.967	I Moving from main() into the daemonize now.
+2026-11-02 09:44:09.969	I [1;34mInitializing daemon objects...[0m
+2026-11-02 09:44:09.969	I - cryptonote protocol
+2026-11-02 09:44:09.969	I - p2p
+2026-11-02 09:44:09.970	W parse_peers_and_add_to_container
+2026-11-02 09:44:09.970	W parse_peers_and_add_to_container
+2026-11-02 09:44:09.970	W parse_peers_and_add_to_container
+2026-11-02 09:44:09.970	W set_max_out_peers 8
+2026-11-02 09:44:09.973	W set_max_in_peers 32
+2026-11-02 09:44:09.973	I Setting LIMIT: 2048 kbps
+2026-11-02 09:44:09.973	I Set limit-up to 2048 kB/s
+2026-11-02 09:44:09.973	I Setting LIMIT: 8192 kbps
+2026-11-02 09:44:09.973	I Setting LIMIT: 8192 kbps
+2026-11-02 09:44:09.973	I Set limit-down to 8192 kB/s
+2026-11-02 09:44:09.973	I Setting LIMIT: 2048 kbps
+2026-11-02 09:44:09.973	I Set limit-up to 2048 kB/s
+2026-11-02 09:44:09.973	I Setting LIMIT: 8192 kbps
+2026-11-02 09:44:09.973	I Setting LIMIT: 8192 kbps
+2026-11-02 09:44:09.973	I Set limit-down to 8192 kB/s
+2026-11-02 09:44:09.973	I Set server type to: 2 from name: P2P, prefix_name = P2P
+2026-11-02 09:44:09.973	I - rpc
+2026-11-02 09:44:09.973	I - admin HTTP RPC server
+2026-11-02 09:44:09.975	I [1;34mDone daemon object initialization[0m
+2026-11-02 09:44:09.975	I [1;34mStarting up beldexd services...[0m
+2026-11-02 09:44:09.975	I Starting core
+2026-11-02 09:44:09.976	I [1;33mx25519 public key: e6ae1b9031b65e9a2cf8fb106fafa100fe321791f70f8101c2f38f1af7480a42[0m
+2026-11-02 09:44:09.977	I Loading blockchain from folder "/root/.hermes/cache/scratch/dn/devnet/lmdb" ...
+2026-11-02 09:44:09.977	I LMDB memory map size: 1073741824
+2026-11-02 09:44:10.023	I Starting oxenmq
+2026-11-02 09:44:10.024	I Blockchain not loaded, generating genesis block.
+2026-11-02 09:44:10.084	I [1;31mBlock with id: <9a284da4e2236b74e366f3fb7363e68d4fbb5b98c3413caca60df3867cff169e>, has invalid version 1.0; current: 7.7 for height 0[0m
+2026-11-02 09:44:10.084	E Failed to add genesis block to blockchain
+2026-11-02 09:44:10.085	E Failed to initialize blockchain storage
+2026-11-02 09:44:10.085	F Failed to start core
+2026-11-02 09:44:10.179	I [1;34mDeinitializing daemon objects...[0m
+2026-11-02 09:44:10.179	I - admin HTTP RPC server
+2026-11-02 09:44:10.179	I - rpc
+2026-11-02 09:44:10.179	I - p2p
+2026-11-02 09:44:10.179	I Killing the net_node
+2026-11-02 09:44:10.179	I Joined extra background net_node threads
+2026-11-02 09:44:10.179	I - core
+2026-11-02 09:44:10.179	E Failed to deinitialize core: Invalid argument
+2026-11-02 09:44:10.179	I - cryptonote protocol
+2026-11-02 09:44:10.179	I [1;34mDeinitialization complete[0m

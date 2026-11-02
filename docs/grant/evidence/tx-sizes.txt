@@ -1,0 +1,5 @@
+tx_hash d401f86376d0fdfb1b4f939c82f01a15862437efb435b00d181f73e9adfef7fd
+tx_blob_bytes 1865
+tx_metadata_bytes 5207
+fee_atomic 97320000000
+amount_atomic 1000000000

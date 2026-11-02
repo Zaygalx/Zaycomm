@@ -1,0 +1,64 @@
+{
+  "when": "2026-11-02T12:00:53.883Z",
+  "daemon": "http://127.0.0.1:28081/json_rpc",
+  "chain": {
+    "height": 1097,
+    "targetHeight": 0,
+    "synced": true,
+    "testnet": true
+  },
+  "envelope": {
+    "bytes": 3984,
+    "sha256": "180ecf89791e62c551a1b45d5645c474db0d236c07e458ab8ddb177f6c24f991"
+  },
+  "transfer": {
+    "messageId": 57398,
+    "chunks": 24,
+    "frames": 25,
+    "bytes": 4356,
+    "dropped": 1,
+    "duplicated": 1,
+    "elapsedMs": 1511
+  },
+  "decoded": {
+    "txHash": "d401f86376d0fdfb1b4f939c82f01a15862437efb435b00d181f73e9adfef7fd",
+    "amount": "1000000000",
+    "fee": "97320000000",
+    "blobBytes": 1865
+  },
+  "approval": {
+    "approvedBy": "operator@prototype",
+    "approvedAt": 1793620853394,
+    "amount": "1000000000",
+    "fee": "97320000000",
+    "destinations": [
+      {
+        "address": "9uqitWjxFxAiGtQ2p8DowpfqWqjNbpacNhtL84CULXRuZM1uZ2XiKuwHNpWc9hkEaNK4kcZ6KRq9kHVKpheaeGi9EaeXvZ4",
+        "amount": "1000000000"
+      }
+    ]
+  },
+  "outcome": null,
+  "refusal": "Verification failed, connection should be dropped, TX should NOT be relayed, Invalid outputs",
+  "ledger": [
+    {
+      "at": 1793620853877,
+      "status": "rejected",
+      "txHashes": [
+        "d401f86376d0fdfb1b4f939c82f01a15862437efb435b00d181f73e9adfef7fd"
+      ],
+      "amount": "1000000000",
+      "fee": "97320000000",
+      "destinations": [
+        {
+          "address": "9uqitWjxFxAiGtQ2p8DowpfqWqjNbpacNhtL84CULXRuZM1uZ2XiKuwHNpWc9hkEaNK4kcZ6KRq9kHVKpheaeGi9EaeXvZ4",
+          "amount": "1000000000"
+        }
+      ],
+      "approvedBy": "operator@prototype",
+      "approvedAt": 1793620853394,
+      "relay": "daemon",
+      "reason": "Verification failed, connection should be dropped, TX should NOT be relayed, Invalid outputs"
+    }
+  ]
+}

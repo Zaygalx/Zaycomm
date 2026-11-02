@@ -1,0 +1,87 @@
+{
+  "get_info": {
+    "id": "probe",
+    "jsonrpc": "2.0",
+    "result": {
+      "alt_blocks_count": 0,
+      "block_size_limit": 600000,
+      "block_size_median": 300000,
+      "bns_counts": 0,
+      "cumulative_difficulty": 1,
+      "database_size": 81920,
+      "difficulty": 1,
+      "free_space": 2332401664,
+      "grey_peerlist_size": 0,
+      "height": 1,
+      "incoming_connections_count": 0,
+      "mainnet": false,
+      "master_node": false,
+      "nettype": "testnet",
+      "outgoing_connections_count": 0,
+      "release_codename": "Obscura",
+      "start_time": 1793619924,
+      "status": "OK",
+      "status_line": "v7.0.4; Height: 1, MN: no",
+      "target": 120,
+      "target_height": 0,
+      "testnet": true,
+      "top_block_hash": "919ef94bcb799632ebfc23fecaea21907f7bec56b93ffc226337641ed1d95a86",
+      "tx_count": 0,
+      "tx_pool_size": 0,
+      "untrusted": false,
+      "version": "7.0.4-4cd63fd51",
+      "white_peerlist_size": 0
+    }
+  },
+  "get_fee_estimate": {
+    "id": "probe",
+    "jsonrpc": "2.0",
+    "result": {
+      "fee_per_byte": 56000000000000000,
+      "fee_per_output": 0,
+      "flash_fee_fixed": 0,
+      "flash_fee_per_byte": 168000000000000000,
+      "flash_fee_per_output": 0,
+      "quantization_mask": 10,
+      "status": "OK",
+      "untrusted": false
+    }
+  },
+  "get_transactions_empty": {
+    "id": "probe",
+    "jsonrpc": "2.0",
+    "result": {
+      "status": "OK",
+      "txs": [],
+      "untrusted": false
+    }
+  },
+  "get_transaction_pool_hashes": {
+    "id": "probe",
+    "jsonrpc": "2.0",
+    "result": {
+      "status": "OK",
+      "tx_hashes": [],
+      "untrusted": false
+    }
+  },
+  "send_raw_transaction_bogus": {
+    "error": {
+      "code": -32602,
+      "message": "Invalid params"
+    },
+    "id": "probe",
+    "jsonrpc": "2.0"
+  },
+  "get_height": {
+    "id": "probe",
+    "jsonrpc": "2.0",
+    "result": {
+      "hash": "919ef94bcb799632ebfc23fecaea21907f7bec56b93ffc226337641ed1d95a86",
+      "height": 1,
+      "status": "OK",
+      "untrusted": false
+    }
+  },
+  "stop_mining_probe_skipped": true
+}

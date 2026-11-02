@@ -1,0 +1,79 @@
+{
+  "get_address": "9uqitWjxFxAiGtQ2p8DowpfqWqjNbpacNhtL84CULXRuZM1uZ2XiKuwHNpWc9hkEaNK4kcZ6KRq9kHVKpheaeGi9EaeXvZ4",
+  "get_balance": {
+    "id": "get_balance",
+    "jsonrpc": "2.0",
+    "result": {
+      "balance": 0,
+      "blocks_to_unlock": 0,
+      "multisig_import_needed": false,
+      "time_to_unlock": 0,
+      "unlocked_balance": 0
+    }
+  },
+  "get_height": {
+    "id": "get_height",
+    "jsonrpc": "2.0",
+    "result": {
+      "height": 1,
+      "immutable_height": 0
+    }
+  },
+  "describe_transfer_bogus": {
+    "error": {
+      "code": -39,
+      "message": "failed to parse unsigned transfers: Wallet rpc error: cannot load unsigned_txset (-39)"
+    },
+    "id": null,
+    "jsonrpc": "2.0"
+  },
+  "sign_transfer_bogus": {
+    "error": {
+      "code": -39,
+      "message": "cannot load unsigned_txset"
+    },
+    "id": null,
+    "jsonrpc": "2.0"
+  },
+  "sign_transfer_bogus_exportraw": {
+    "error": {
+      "code": -39,
+      "message": "cannot load unsigned_txset"
+    },
+    "id": null,
+    "jsonrpc": "2.0"
+  },
+  "submit_transfer_bogus": {
+    "error": {
+      "code": -40,
+      "message": "Failed to parse signed tx data."
+    },
+    "id": null,
+    "jsonrpc": "2.0"
+  },
+  "get_transfer_by_txid_unknown": {
+    "error": {
+      "code": -8,
+      "message": "Transaction not found."
+    },
+    "id": null,
+    "jsonrpc": "2.0"
+  },
+  "transfer_self_no_funds": {
+    "error": {
+      "code": -1001,
+      "message": "Could not query the current network version, try later"
+    },
+    "id": null,
+    "jsonrpc": "2.0"
+  },
+  "unknown_method": {
+    "error": {
+      "code": -32601,
+      "message": "Method not found"
+    },
+    "id": "no_such_method",
+    "jsonrpc": "2.0"
+  },
+  "address_len": 95
+}

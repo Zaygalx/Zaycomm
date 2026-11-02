@@ -1,0 +1,46 @@
+2026-11-02 09:43:48.440	I [1;36mBeldex 'Obscura' (v7.0.4-4cd63fd51)[0m
+2026-11-02 09:43:48.440	I Moving from main() into the daemonize now.
+2026-11-02 09:43:48.442	I [1;34mInitializing daemon objects...[0m
+2026-11-02 09:43:48.442	I - cryptonote protocol
+2026-11-02 09:43:48.442	I - p2p
+2026-11-02 09:43:48.443	W parse_peers_and_add_to_container
+2026-11-02 09:43:48.443	W parse_peers_and_add_to_container
+2026-11-02 09:43:48.443	W parse_peers_and_add_to_container
+2026-11-02 09:43:48.443	W set_max_out_peers 8
+2026-11-02 09:43:48.443	W set_max_in_peers 32
+2026-11-02 09:43:48.443	I Setting LIMIT: 2048 kbps
+2026-11-02 09:43:48.443	I Set limit-up to 2048 kB/s
+2026-11-02 09:43:48.443	I Setting LIMIT: 8192 kbps
+2026-11-02 09:43:48.443	I Setting LIMIT: 8192 kbps
+2026-11-02 09:43:48.443	I Set limit-down to 8192 kB/s
+2026-11-02 09:43:48.443	I Setting LIMIT: 2048 kbps
+2026-11-02 09:43:48.443	I Set limit-up to 2048 kB/s
+2026-11-02 09:43:48.443	I Setting LIMIT: 8192 kbps
+2026-11-02 09:43:48.443	I Setting LIMIT: 8192 kbps
+2026-11-02 09:43:48.443	I Set limit-down to 8192 kB/s
+2026-11-02 09:43:48.443	I Set server type to: 2 from name: P2P, prefix_name = P2P
+2026-11-02 09:43:48.443	I - rpc
+2026-11-02 09:43:48.443	I [1;31m--rpc-bind-ip/--rpc-bind-port/--rpc-restricted-bind-port/--restricted-rpc/--public-node/--rpc-use-ipv6 options are deprecated and will be removed from a future beldexd version; use --rpc-public/--rpc-admin instead[0m
+2026-11-02 09:43:48.443	I - admin HTTP RPC server
+2026-11-02 09:43:48.443	I [1;34mDone daemon object initialization[0m
+2026-11-02 09:43:48.443	I [1;34mStarting up beldexd services...[0m
+2026-11-02 09:43:48.443	I Starting core
+2026-11-02 09:43:48.444	I [1;33mx25519 public key: 7ff4f759f5fd8281d293500b1ec205ac92eb63ef7ead397dc96f5376c42cc800[0m
+2026-11-02 09:43:48.444	I Loading blockchain from folder "/root/.hermes/cache/scratch/rt/fake/lmdb" ...
+2026-11-02 09:43:48.444	I LMDB memory map size: 1073741824
+2026-11-02 09:43:48.642	I Starting oxenmq
+2026-11-02 09:43:48.643	I Blockchain not loaded, generating genesis block.
+2026-11-02 09:43:48.757	I [1;31mBlock with id: <6ea477622339f61c5fba036dc75c08b6efcf9ee09c108e5c5591fcc233d17b20>, has invalid version 1.0; current: 1.1 for height 0[0m
+2026-11-02 09:43:48.757	E Failed to add genesis block to blockchain
+2026-11-02 09:43:48.757	E Failed to initialize blockchain storage
+2026-11-02 09:43:48.757	F Failed to start core
+2026-11-02 09:43:48.844	I [1;34mDeinitializing daemon objects...[0m
+2026-11-02 09:43:48.844	I - admin HTTP RPC server
+2026-11-02 09:43:48.845	I - rpc
+2026-11-02 09:43:48.845	I - p2p
+2026-11-02 09:43:48.845	I Killing the net_node
+2026-11-02 09:43:48.845	I Joined extra background net_node threads
+2026-11-02 09:43:48.845	I - core
+2026-11-02 09:43:48.845	E Failed to deinitialize core: Invalid argument
+2026-11-02 09:43:48.845	I - cryptonote protocol
+2026-11-02 09:43:48.845	I [1;34mDeinitialization complete[0m

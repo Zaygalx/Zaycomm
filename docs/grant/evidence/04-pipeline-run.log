@@ -1,0 +1,62 @@
+Zaycomm / Beldex pipeline run
+started    2026-11-02T12:00:51.566Z
+daemon     http://127.0.0.1:28081/json_rpc
+radio      loopback link at ATT MTU 185 (no BLE hardware in this run)
+chain      height 1097, testnet true, synced true
+
+────────────────────────────────────────────────────────────────────────
+1. The signed transaction (built by the laptop wallet)
+────────────────────────────────────────────────────────────────────────
+tx hash    d401f86376d0fdfb1b4f939c82f01a15862437efb435b00d181f73e9adfef7fd
+amount     1.000000000 BDX (1000000000 atomic)
+fee        97.320000000 BDX (97320000000 atomic)
+blob       1865 bytes
+destination 9uqitWjxFxAiGtQ2p8DowpfqWqjNbpacNhtL84CULXRuZM1uZ2XiKuwHNpWc9hkEaNK4kcZ6KRq9kHVKpheaeGi9EaeXvZ4
+note       the artifact does not carry the destination address; the build
+           wallet's own address is used and the transfer is a self-transfer
+
+────────────────────────────────────────────────────────────────────────
+2. Seal into an envelope
+────────────────────────────────────────────────────────────────────────
+envelope   3984 bytes
+sha256     180ecf89791e62c551a1b45d5645c474db0d236c07e458ab8ddb177f6c24f991
+tx hash in envelope d401f86376d0fdfb…
+
+────────────────────────────────────────────────────────────────────────
+3. Carry it over the link (one chunk dropped, one duplicated)
+────────────────────────────────────────────────────────────────────────
+message id 57398
+chunks     24 (payload 172 bytes + 8 byte header per frame)
+frames     25 sent, 4356 bytes on the wire
+injected   1 dropped chunk, 1 duplicate chunk
+elapsed    1511 ms
+received   3984 bytes, sha256 180ecf89791e62c551a1b45d5645c474db0d236c07e458ab8ddb177f6c24f991
+
+────────────────────────────────────────────────────────────────────────
+4. Open and verify on the receiving side
+────────────────────────────────────────────────────────────────────────
+digest ok  envelope content matches its own digest
+tx hash    d401f86376d0fdfb1b4f939c82f01a15862437efb435b00d181f73e9adfef7fd
+amount     1.000000000 BDX
+fee        97.320000000 BDX
+blob       1865 bytes
+matches    blob identical, hash identical
+
+────────────────────────────────────────────────────────────────────────
+5. Approve what the receiver decoded
+────────────────────────────────────────────────────────────────────────
+approved   by operator@prototype
+amount     1.000000000 BDX
+fee        97.320000000 BDX
+at         2026-11-02T12:00:53.394Z
+fingerprint 1e78760bf61b6b10744759a69409a4de0d3e4079afbdb3d2e8307d82d1ff5dac
+
+────────────────────────────────────────────────────────────────────────
+6. Submit to the daemon
+────────────────────────────────────────────────────────────────────────
+status     rejected by the daemon
+reason     Verification failed, connection should be dropped, TX should NOT be relayed, Invalid outputs
+ledger     rejected — Verification failed, connection should be dropped, TX should NOT be relayed, Invalid outputs
+
+────────────────────────────────────────────────────────────────────────
+evidence   /root/beldex-proposal/evidence/04-pipeline-run.log

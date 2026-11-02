@@ -1,0 +1,13 @@
+npm notice run zaycomm@1.0.0 npx
+npm notice run 'vitest' run --reporter=dot
+
+ RUN  v4.1.10 /root/zaycomm
+
+·························································································································································································································································
+
+ Test Files  46 passed (46)
+      Tests  249 passed (249)
+   Start at  09:26:38
+   Duration  82.48s (transform 2.07s, setup 0ms, import 9.52s, tests 54.67s, environment 24ms)
+
+exit=0

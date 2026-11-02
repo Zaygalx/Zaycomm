@@ -230,8 +230,9 @@ public testnet RPC exists. Needs the operator's decision, not code.
 
 - Physical BLE on two Android devices (no hardware on this host).
 - Official-testnet settlement (blocked as above).
-- `evidence/07-zcom-session.log` is an unrelated terminal capture, not a demo
-  transcript. Ignore it; it is flagged in ASSETS_INDEX and the Claude handoff.
+- `evidence/07-zcom-session.log` was an unrelated 63k-line terminal capture that
+  included a command reading the wallet password file; it has been deleted, not
+  shipped. No deliverable referenced its contents.
 
 ### Where the graph now stands
 

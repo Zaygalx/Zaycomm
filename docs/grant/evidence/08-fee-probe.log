@@ -1,0 +1,16 @@
+
+=== probe 2026-11-02T12:45:58.044Z ===
+height        8592  (testnet true)
+balance       6574.000000000 spendable of 6633.000000000
+fee table     0 atomic per byte = 0.000000000 BDX/byte, quantum 10
+
+  amount BDX   quoted fee BDX   blob bytes   fee as multiple of amount
+  ----------   --------------   ----------   -------------------------
+           1   refused: transfer timed out
+          10   refused: transfer timed out
+          50   refused: transfer timed out
+         100   refused: transfer timed out
+         300   refused: transfer timed out
+        1000   refused: transfer timed out
+
+height after  8845 (the chain keeps mining during the probe)

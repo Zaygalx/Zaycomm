@@ -1,0 +1,23 @@
+# This run did NOT complete. It stopped in step 2: the wallet refused to build
+# the transfer because the fee on this local chain (64,525.04 BDX for a 1 BDX
+# transfer, height 4356) exceeds the balance the chain had paid out so far
+# (2,352 BDX). The chain pays 1 BDX per block and the dynamic fee grows with
+# height, so mining longer cannot catch up. Kept as evidence of the attempt.
+Zaycomm / Beldex end to end run on a live local chain
+started     2026-11-02T12:19:49.043Z
+wallet rpc  http://127.0.0.1:29083/json_rpc
+daemon      http://127.0.0.1:28081/json_rpc
+radio       loopback link at ATT MTU 185, one frame dropped, one duplicated
+
+────────────────────────────────────────────────────────────────────────
+1. Read the chain and the wallet
+────────────────────────────────────────────────────────────────────────
+chain       height 4356, testnet true, synced true
+balance     2352.000000000 BDX spendable of 2411.000000000 BDX
+
+────────────────────────────────────────────────────────────────────────
+2. Build: the wallet signs a transfer to
+────────────────────────────────────────────────────────────────────────
+            9uqitWjxFxAiGtQ2p8DowpfqWqjNbpacNhtL84CULXRuZM1uZ2XiKuwHNpWc9hkEaNK4kcZ6KRq9kHVKpheaeGi9EaeXvZ4
+            1.000000000 BDX
+FAILED transfer: Transaction not possible. Available only 2352.000000000, transaction amount 64526.040000000 = 1.000000000 + 64525.040000000 (fee)

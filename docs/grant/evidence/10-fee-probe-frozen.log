@@ -1,0 +1,9 @@
+npm notice run zaycomm@1.0.0 npx
+npm notice run 'tsx' scripts/beldex-fee-probe.ts --amounts 1,100 --timeout 1500000
+height        8855  (testnet true)
+balance       6856.000000000 spendable of 6915.000000000
+fee table     40000000 atomic per byte = 0.040000000 BDX/byte, quantum 10
+
+  amount BDX   quoted fee BDX   blob bytes   fee as multiple of amount
+  ----------   --------------   ----------   -------------------------
+           1   refused: transfer failed: fetch failed
