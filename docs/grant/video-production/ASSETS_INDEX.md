@@ -7,7 +7,7 @@ named beside it, not a mock-up: the text in the image is the text on disk.
 
 | File | Source of truth | What it shows |
 |---|---|---|
-| `assets/01-tests.png` | `evidence/06-tests-verify.log` | 53 files, 334 tests passed |
+| `assets/01-tests.png` | `evidence/11-tests-final.log` | 53 files, 334 tests passed, 13:08:31 |
 | `assets/02-pipeline.png` | `evidence/04-pipeline-run.log` | envelope hash, 24 chunks, drop/duplicate, decoded record |
 | `assets/03-refusal.png` | `evidence/05-e2e-attempt.log` | the daemon's fee escalation refusal, verbatim |
 | `assets/04-fee-table.png` | `evidence/09-fee-economics.md` | the divergence table |
