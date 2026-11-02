@@ -74,8 +74,13 @@ async function main(): Promise<void> {
   }
 
   const after = await daemon.info();
+  const drift = Number(after.height) - Number(info.height);
   put('');
-  put(`height after  ${after.height} (the chain keeps mining during the probe)`);
+  put(
+    drift === 0
+      ? `height after  ${after.height} (unchanged, so the chain was not mining)`
+      : `height after  ${after.height} (drifted ${drift} blocks; the chain was mining)`,
+  );
   appendFileSync(
     '/root/beldex-proposal/evidence/08-fee-probe.log',
     `\n=== probe ${new Date().toISOString()} ===\n` + lines.join('\n') + '\n',

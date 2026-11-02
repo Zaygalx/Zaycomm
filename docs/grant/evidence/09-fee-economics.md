@@ -85,3 +85,22 @@ it holds covers 1 BDX plus the fee for a transaction large enough to carry them.
 Source: `/root/beldex-test/rpc5.log` lines 6923-6927. This is the precise blocker
 for stages 7-8 on this chain, and it is a property of the chain's fee-to-reward
 ratio, not of the client code.
+
+## Both probe amounts, and a correction to the probe's own text
+
+`evidence/10-fee-probe-frozen.log` finished with both requests refused at the
+1,500 s ceiling:
+
+    1    refused: transfer failed: fetch failed
+ 100    refused: transfer failed: fetch failed
+
+100 BDX fails for the same structural reason, not because the balance (6,856 BDX
+spendable) is short: a 100 BDX transfer needs roughly 100x the bytes of a 1 BDX
+one, so its fee grows with it, and the wallet refuses rather than asking for
+inputs it does not have.
+
+That log ends with the line `height after  8855 (the chain keeps mining during
+the probe)`. The parenthetical was a hardcoded string in the probe; the height
+was in fact unchanged, i.e. the chain was frozen. The script now compares the
+height before and after and prints the real drift. The measured numbers above
+are unaffected.
