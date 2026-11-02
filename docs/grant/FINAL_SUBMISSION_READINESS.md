@@ -69,8 +69,11 @@ blockers, both recorded:
    resolve, and both **refuse TCP** on 29090. A daemon started with both as
    `--seed-node` stayed at height **1 with 0 peers** for 150 s; the nginx on
    those hosts answers 502/404 to `/json_rpc`. The faucet posts to `/transfer`
-   behind Cloudflare Turnstile and needs a browser. Full probe record:
-   `evidence/13-official-testnet-closeout.md`.
+   behind Cloudflare Turnstile and needs a browser. The same run also logged
+   `blockchain.cpp:4270: A block was seen on the network with a version higher
+   than the last known one ... an update may be required`, so v7.0.4 may be too
+   old for the current testnet chain even once peers are reachable. Full probe
+   record: `evidence/13-official-testnet-closeout.md`.
 
 Nothing was broadcast. No real funds exist in this wallet (testnet only), and
 no approval for a destination, amount and fee was requested because no
@@ -119,7 +122,9 @@ raised to 30 s and disclosed in `REPORT.md` section 9. There is no root
 - BLE unverified on hardware (section 4).
 - The official testnet needs a synced node with reachable peers; ~30 GB of chain
   data against 2.5 GB free here.
-- Testnet wallet compatibility beyond v7.0.4 has not been assessed.
+- Testnet compatibility of v7.0.4 itself is now in doubt: its own startup
+  warning says the network has a block version it does not know. A version bump
+  is likely part of M1.
 
 ## 7. Completed grant responses
 
