@@ -240,3 +240,12 @@ Stages 1-6 run and are evidenced. Stage 7 is exercised and refused by a real
 daemon. Stage 8 is not reached. Grant documents and the video package are
 complete. The prototype is submission-ready as an honest partial: it does not
 claim settlement.
+
+### Addendum: the wallet's own refusal
+
+The frozen-height probe ended at its 1,500 s RPC ceiling with
+`refused: transfer failed: fetch failed`, but the wallet log records the real
+verdict 8 minutes in: `ERROR wallet.wallet2 ... 1. THROW EXCEPTION:
+error::tx_not_possible` (`/root/beldex-test/rpc5.log:6926`). That is the wallet
+saying no subset of its outputs covers 1 BDX plus the fee of carrying them, so
+stages 7-8 are blocked by the chain's fee-to-reward ratio, not by the client.

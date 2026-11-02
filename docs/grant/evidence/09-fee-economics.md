@@ -69,3 +69,19 @@ which clears that bar. That is the one environment in which the last two steps
 of the pipeline (submit, confirm) can honestly run, and reaching it requires a
 synced official-testnet daemon plus a faucet claim, neither of which this host
 can obtain (see `PROTOTYPE_REPORT.md`, blocker B2).
+
+
+## The wallet's own verdict
+
+The 1,500 s probe at height 8,855 ended with the client reporting
+`refused: transfer failed: fetch failed`, which is only the RPC ceiling. The
+wallet's log gives the actual reason, at 13:10:33.602, after it exhausted its
+output selection:
+
+    ERROR  wallet.wallet2  src/wallet/wallet2.cpp:11837  1. THROW EXCEPTION: error::tx_not_possible
+
+`tx_not_possible` is the wallet's own arithmetic: no combination of the outputs
+it holds covers 1 BDX plus the fee for a transaction large enough to carry them.
+Source: `/root/beldex-test/rpc5.log` lines 6923-6927. This is the precise blocker
+for stages 7-8 on this chain, and it is a property of the chain's fee-to-reward
+ratio, not of the client code.
