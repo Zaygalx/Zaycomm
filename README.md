@@ -1017,3 +1017,6 @@ This is the first stable release of the Zaycomm protocol. All core features are 
 - Transport agnostic (BLE, Wi-Fi Direct, Internet)
 
 See the [Releases](https://github.com/Zaygal/Zaycomm/releases) page for version history.
+
+> **Status:** Zaycomm is now public and open source under the MIT licence. Contributions, issues and security review are welcome.
+
